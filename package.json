@@ -1,0 +1,19 @@
+{
+    "name": "vincent-portfolio",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite --host 127.0.0.1",
+        "build": "vite build",
+        "preview": "vite preview --host 127.0.0.1"
+    },
+    "dependencies": {
+        "vue": "^3.5.42",
+        "vue-router": "^5.6.1"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^6.0.8",
+        "vite": "^8.2.2"
+    }
+}

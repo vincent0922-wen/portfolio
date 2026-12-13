@@ -1,0 +1,32 @@
+/* 全域設定 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; padding: 48px 20px; background: #edf2f7; color: #1e293b; font-family: "Segoe UI", "Noto Sans TC", Arial, sans-serif; }
+.weather-container { max-width: 1100px; margin: 0 auto; }
+.page-title { text-align: center; font-size: 28px; margin-bottom: 36px; letter-spacing: 1px; }
+/* 白色卡片不使用 border 或 box-shadow */
+.weather-card { width: 260px; max-width: 100%; margin: 0 auto; padding: 22px 20px 24px; background: #fff; border-radius: 22px; overflow: hidden; }
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+.city-name { font-size: 19px; font-weight: 600; }
+.region-name { font-size: 13px; color: #94a3b8; }
+/* 無圖片框線：以幾何圖形組成太陽、雲朵 */
+.weather-art { height: 190px; position: relative; isolation: isolate; }
+.sun-halo { position: absolute; width: 146px; height: 146px; top: 12px; left: 54px; border-radius: 50%; background: #fff3d8; }
+.sun { position: absolute; width: 108px; height: 108px; top: 31px; left: 73px; border-radius: 50%; background: #ffc94d; }
+.cloud { position: absolute; border-radius: 100px; }
+.cloud-back { width: 130px; height: 52px; left: 72px; top: 114px; background: #dbe8f2; }
+.cloud-back::before { content: ""; position: absolute; width: 82px; height: 82px; left: 18px; bottom: 14px; border-radius: 50%; background: inherit; }
+.cloud-front { width: 150px; height: 50px; left: 30px; top: 132px; background: #f1f7fc; }
+.cloud-front::before { content: ""; position: absolute; width: 76px; height: 76px; left: 24px; bottom: 12px; border-radius: 50%; background: inherit; }
+.cloud-front::after { content: ""; position: absolute; width: 61px; height: 61px; right: 10px; bottom: 8px; border-radius: 50%; background: inherit; }
+.weather-main { text-align: center; margin: 4px 0 25px; }
+.temperature { font-size: 43px; font-weight: 300; line-height: 1.2; }
+.temperature span { font-size: 27px; }
+.weather-status { font-size: 15px; color: #64748b; margin-top: 6px; }
+.weather-details { display: flex; justify-content: space-between; gap: 10px; padding-top: 20px; border-top: 1px solid #e9eef4; }
+.detail-item { display: flex; flex-direction: column; gap: 8px; }
+.detail-label { font-size: 12px; color: #94a3b8; }
+.detail-value { font-size: 16px; font-weight: 500; white-space: nowrap; }
+.rain-detail { text-align: right; }
+.rain-detail .detail-value { color: #3b82f6; display: flex; justify-content: flex-end; align-items: center; gap: 7px; }
+.drop { display: inline-block; width: 10px; height: 14px; background: #75b7ff; border-radius: 70% 0 70% 70%; transform: rotate(-45deg); }
+.note { margin-top: 20px; text-align: center; font-size: 12px; color: #94a3b8; }
