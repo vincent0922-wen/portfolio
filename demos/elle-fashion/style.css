@@ -1,0 +1,530 @@
+/* ==========================================================================
+   0. 全域初始化（清除瀏覽器預設的白邊）
+   ========================================================================== */
+body {
+    margin: 0;         /* 將瀏覽器預設的上下左右外距全部歸零 */
+    padding: 0;        /* 將內距也全部歸零，確保網頁完全貼齊螢幕邊緣 */
+}
+
+/* 全域置中大容器（  將最大寬度鎖定為 1280px，確保上下絕對對齊） */
+.global-container {
+    width: 90%;          /*    主導覽列內部寬度完全一致 */
+    max-width: 1280px;   /*    寬度：1280px！內容左右邊界完美切齊，不再爆開 */
+    margin: 0 auto;      /* 上下留白 0，左右自動平分，是網頁「水平置中」的黃金公式 */
+    padding: 0 0 40px 0; /* 只保留下方的留白 四個數字依序代表：上 0、右 0、下 40px、左 0 */
+}
+
+/* ==========================================================================
+   1. 頂端公告欄與主導覽列樣式 (全站通用)
+   ========================================================================== */
+
+/* 頂端公告欄樣式 */
+.top-announcement-bar {
+    background-color: #233558; /* 設定公告欄的粉橘色背景底色 */
+    color: #f1d279;            /* 將公告欄內的文字顏色設定為純白色 */
+    text-align: center;        /* 讓公告欄裡面的促銷文字水平居中對齊 */
+    padding: 10px 10px;         /* 設定內距：上下留空 10 像素，左右留空 10 像素 */
+    font-size: 13px;           /* 設定促銷文字的大小為 13 像素 */
+    font-weight: 500;          /* 設定字體粗細為中等粗度，讓文字更清晰 */
+    width: 100%;               /* 讓這個公告欄的寬度水平撐滿整個螢幕畫面 */
+}
+
+/* 主導覽列外層大容器 */
+.site-header {
+    background-color: #ffffff; /* 設定主導覽列的背景底色為純白色 */
+    width: 100%;               /* 讓導覽列外框的總寬度撐滿整個螢幕 */
+    border-bottom: 1px solid #f0f0f0; /* 在導覽列最下方加上一條淡淡的灰色分隔線 */
+    font-family: sans-serif;   /* 設定整個導覽列的字體為乾淨的無襯線字體 */
+}
+
+/* 主導覽列內層限制框 */
+.site-header__inner {
+    width: 90%;                /* 讓內部內容區塊寬度佔瀏覽器螢幕的百分之九十 */
+    max-width: 1280px;         /* 鎖定最大寬度為 1280 像素，與您的商品區完美對齊 */
+    margin: 0 auto;            /* 左右自動平分剩餘空間，讓整個導覽列內容水平置中 */
+    padding: 10px 0 15px 0 ;   /* 核心修正：四個數字依序為：上 10px、右 0、下 15px、左 0 */
+}
+
+/* 上層排版（商標置中調校） */
+.site-header__top-row {
+    display: flex;             /* 啟動 Flexbox 彈性盒模型 */
+    justify-content: center;   /*    核心修正：將原本的 space-between 改為 center，讓 LOGO 絕對水平置中 */
+    align-items: center;       /* 讓內部物件在垂直方向上置中對齊 */
+    margin-top: 10px;    /*    在 LOGO 上方補上 20px 舒適空間 */
+    margin-bottom: 15px; /*    關鍵修正：拉大下方到選單的距離，防止選項擠在 LOGO 肚子下 */
+    position: relative;        /*    核心新增：開啟相對定位，確保兩側按鈕定位時不會飄走 */
+}
+
+/* 標誌外層容器 */
+.header__logo-container {
+    display: flex;             /* 讓圖片在容器內輕鬆橫排 */
+    align-items: center;       /* 垂直居中 */
+    justify-content: center;   /* 水平居中 */
+    width: 100%;               /*    核心新增：撐滿上層寬度，確保置中計算絕對精準 */
+}
+
+/* LOGO 圖片主體設定 */
+.header__logo {
+  width: 152px; /* 嚴格限制寬度為 152px */
+  height: 54px; /* 嚴格限制高度為 54px */
+  max-width: 100%; /* 防禦設定：確保大圖在任何情況下都不會超出外層容器 */
+  object-fit: contain; /* 確保大圖等比例縮放放入，絕對不變形 */
+}
+
+/* --- 中間電話資訊區塊 --- */
+.site-header__phone-info {
+    flex: 1;                   /* 彈性分配係數設為 1，自動伸縮並佔滿中間的剩餘空間 */
+    margin-left: 40px;         /* 讓電話區塊跟左邊的商標保持 40 像素的推開距離 */
+}
+
+/* --- 電話號碼文字 --- */
+.site-header__phone-number {
+    color: #fca092;            /* 將電話號碼的顏色設定為醒目的粉橘色 */
+    font-weight: bold;         /* 將電話號碼的字體加粗，讓顧客一眼就能看到 */
+    font-size: 15px;           /* 設定電話號碼的文字大小為 15 像素 */
+}
+
+/* --- 營業時間文字 --- */
+.site-header__phone-time {
+    color: #999999;            /* 將營業時間的文字設定為較淡的灰色，區分層次 */
+    font-size: 11px;           /* 設定營業時間的字體為較小的 11 像素 */
+    margin-top: 3px;           /* 在營業時間上方加 3 像素空隙，避免跟電話擠在一起 */
+}
+
+/* --- 右側使用者帳戶與購物車群組 --- */
+.site-header__user-meta {
+    display: flex;             /* 啟動彈性盒模型，讓帳戶、直線、購物車橫向並排 */
+    align-items: center;       /* 讓帳戶與購物車在垂直方向上完美置中對齊 */
+    gap: 15px;                 /* 設定帳戶與購物車之間的元件間距為 15 像素 */
+    font-size: 14px;           /* 設定右側文字的基礎大小為 14 像素 */
+    color: #555555;            /* 將帳戶與購物車文字設定為中性深灰色 */
+}
+
+/* --- 帳戶與購物車按鈕元件 --- */
+.site-header__meta-item {
+    display: flex;             /* 啟動彈性盒，讓文字跟各自的圖示（SVG）左右並排 */
+    align-items: center;       /* 讓文字跟內置圖示在垂直方向上對齊 */
+    gap: 6px;                  /* 設定文字跟圖示之間的微小間距為 6 像素 */
+    cursor: pointer;           /* 當滑鼠移到上面時，游標會自動變成點擊的手指形狀 */
+}
+
+/* --- 中間的分隔直線 --- */
+.site-header__meta-divider {
+    color: #dddddd;            /* 將直線的顏色設定為極淡的灰色，扮演溫和的分隔角色 */
+}
+
+/* --- 購物車紅色圓圈數字 --- */
+.site-header__cart-count {
+    background-color: #fca092; /* 設定購物車數字圓圈的背景底色為粉橘色 */
+    color: white;              /* 將圓圈裡面的數字顏色設定為純白色 */
+    font-size: 11px;           /* 設定圓圈內數字的大小為較小的 11 像素 */
+    width: 18px;               /* 鎖定圓圈的寬度為 18 像素 */
+    height: 18px;              /* 鎖定圓圈的高度為 18 像素 */
+    border-radius: 50%;        /*    關鍵指令：將外框四角剪成 50% 完美圓形 */
+    display: flex;             /* 在圓圈內部啟動彈性盒，用來置中數字 */
+    justify-content: center;   /* 讓圓圈內的數字水平方向絕對置中 */
+    align-items: center;       /* 讓圓圈內的數字垂直方向絕對置中 */
+    font-weight: bold;         /* 將購物車數字加粗，使其更具提示效果 */
+}
+
+/* 下層排版（選單與搜尋功能列） */
+.site-header__bottom-row {
+    display: flex;             /* 啟動彈性盒模型，讓左側主選單與右側搜尋欄並排 */
+    justify-content: space-between; /* 讓選單向左靠、搜尋向右靠，兩端對齊 */
+    align-items: center;       /* 讓下層的所有選單文字與圖示垂直置中對齊 */
+    padding-top: 5px;          /* 在下層區塊頂部加 5 像素內距，與上層拉開微小空隙 */
+}
+
+/* --- 左側主選單 ul 容器 --- */
+.site-header__menu-links {
+    list-style: none;          /*    關鍵指令：強制拿掉網頁清單預設的醜醜小黑點 */
+    display: flex;             /* 啟動彈性盒模型，讓清單項目由上往下改為左右並排 */
+    gap: 25px;                 /* 設定每個選單項目（如首頁與目錄）之間的間距為 25 像素 */
+    margin: 0;                 /* 清除瀏覽器預設給 ul 清單帶有的外距空白 */
+    padding: 0;                /* 清除瀏覽器預設給 ul 清單帶有的內距縮排 */
+}
+
+/* --- 選單超連結文字 --- */
+.site-header__menu-links a {
+    text-decoration: none;     /* 強制移除選單文字下方預設會出現的超連結底線 */
+    color: #444444;            /* 將選單文字設定為優雅的深黑色 */
+    font-size: 14px;           /* 設定選單文字的大小為標準的 14 像素 */
+    font-weight: 500;          /* 設定字體為中等粗細，使選單標題清晰好讀 */
+    transition: color 0.2s;    /* 設定顏色過渡動畫：當滑鼠移過去時變色會更柔和 */
+}
+
+/* --- 滑鼠懸停與當前選中狀態 --- */
+.site-header__menu-links a:hover, 
+.site-header__link--active {
+    color: #ffb566;            /* 當滑鼠移上去或處於當前頁面時，文字變為粉橘色 */
+}
+
+/* --- 選單旁邊的小下箭頭 --- */
+.site-header__menu-links small {
+    font-size: 9px;            /* 設定下拉箭頭符號的大小為極小的 9 像素 */
+    color: #bbbbbb;            /* 將箭頭符號顏色設定為淺灰色，不搶走文字焦點 */
+    margin-left: 2px;          /* 讓小箭頭與左側的選單文字保持 2 像素的小空隙 */
+}
+
+/* 右側搜尋與幣別區塊 */
+.site-header__actions {
+    display: flex;             /* 啟動彈性盒，讓搜尋按鈕與幣別切換按鈕橫向並排 */
+    align-items: center;       /* 讓搜尋與幣別按鈕在垂直方向上保持完美對齊 */
+    gap: 20px;                 /* 設定搜尋按鈕與幣別按鈕之間的間距為 20 像素 */
+    font-size: 14px;           /* 設定右側動作區文字的基礎大小為 14 像素 */
+    color: #444444;            /* 將右側動作區的文字設定為深黑色 */
+}
+
+/* --- 搜尋按鈕與幣別按鈕基礎樣式 --- */
+.site-header__action-item {
+    display: flex;             /* 啟動彈性盒模型，讓文字與圖示可以左右並排 */
+    align-items: center;       /* 讓文字與圖示在垂直方向上維持在同一水平線上 */
+    gap: 6px;                  /* 設定文字與圖示之間的距離為 6 像素 */
+    cursor: pointer;           /* 當滑鼠移上來時，游標會自動變成點擊的手指形狀 */
+}
+
+/* --- 幣別旁邊的小下箭頭 --- */
+.site-header__action-item small {
+    font-size: 9px;            /* 設定幣別旁下箭頭的大小為極小的 9 像素 */
+    color: #999999;            /* 將幣別箭頭顏色設定為中度灰色 */
+}
+
+/* --- 內建 SVG 圖示通用控制 --- */
+.site-header__icon {
+    width: 18px;               /* 統一限制網頁上所有 SVG 圖示的寬度為 18 像素 */
+    height: 18px;              /* 統一限制網頁上所有 SVG 圖示的高度為 18 像素 */
+    fill: #444444;             /*    關鍵指令：控制 SVG 向量圖示線條或形狀的顏色 */
+}
+
+/* ==========================================================================
+   2. 上方大廣告圖區塊與標題樣式 (首頁專屬)
+   ========================================================================== */
+.home-banner {
+    display: block;      /* 強制將這個區塊轉為區塊元素，確保它能單獨佔據一整行 */
+    width: 100%;         /* 讓這個廣告框框的寬度完美填滿外層的 100% */
+    height: auto;        /* 高度隨著內部內容自動調整 */
+    margin-bottom: 30px; /* 讓這張大圖跟下方即將登場的區塊拉出 30 像素的空隙 */
+}
+
+/* 修正置中問題的關鍵：控制大廣告圖內部的 img 標籤 */
+.home-banner img {
+    width: 100%;         /* 強制圖片寬度不能超過外層框框（鎖死在 1200px），避免圖片太大撐爆網頁 */
+    height: auto;        /* 讓圖片高度依比例自動縮放，絕對不會被壓扁或拉長 */
+    display: block;      /* 消除圖片下方預設會有的 3~4 像素神祕小空隙 */
+}
+
+/* 商品區大標題樣式（全新調校：大氣、字距寬、高奢雜誌風） */
+.home-title {
+    /* 1. 字型更換：改用高挑、俐落的字型系列，拿掉原本太粗胖的 Impact */
+    font-family: "Didot", "Bodoni MT", "Cinzel", "Times New Roman", serif;
+
+    /* 2. 大小調大：從 32px 放大到 42px，讓視覺更有氣勢 */
+    font-size: 60px;           
+
+    /* 3. 粗細微調：改為 700 或是 bold，比原本的 900 更精緻，不會像黑炭擠成一團 */
+    font-weight: 500;          
+    color: #000000;            /* 保持純黑色，讓對比度最鮮明 */
+    
+    /* 4.    變大氣的最核心指令：拉開字元間距 */
+    /*    從原本的 1px 大幅拉寬到 6px！字母一透氣，高級感跟大氣感立刻就出來了 */
+    letter-spacing: 1px;       
+    
+    /* 5. 自動全大寫（保留這個好習慣） */
+    text-transform: uppercase; 
+    display: block;            
+    
+    /*    修正：只保留往上推大廣告圖的距離，下方歸零 */
+    margin: 40px 0 0 0;        /* 上 40px，其餘方向皆為 0 */
+    padding: 0;                
+}
+
+/* 原生分隔線最佳化樣式（   核心修正：消除 hr 預設的外距，避免推歪下方結構） */
+.home-divider {
+    border: none;              /* 拿掉預設的立體陰影 */
+    border-top: 1px solid #dddddd; /*    直接在容器最底部畫一條 1px 粗、實線（solid）、淺灰色的線 */
+    margin: 15px 0 0 0;        /*    修正：將下方的 margin 歸零，把間距控制權完全交給下方的商品容器 */
+}
+
+/* ==========================================================================
+   3. 下方商品組合區（四張圖的格網系統）
+   ========================================================================== */
+
+/* 最外層大框架：啟動彈性盒 */
+.home-grid {
+    display: flex;       /* 啟動 Flexbox 彈性盒模型，讓左大欄與右大欄左右並排 */
+    gap: 20px;           /* 設定左大欄與右大欄中間的「垂直走道」寬度為 20 像素 */
+    width: 100%;         /* 寬度與父層同寬，確保格子不會超出網頁範圍 */
+    align-items: stretch; /* 讓左大欄與右大欄的高度自動拉伸，保持同高對齊 */
+}
+
+/* 讓左大欄與右大欄各佔一半空間 */
+.home-grid__left-col, 
+.home-grid__right-col {
+    flex: 1;             /* 彈性分配係數設為 1，代表兩欄會平分空間 */
+    min-width: 0;       /* 修正 Flexbox 的一個小 Bug，避免右大欄的內容過長時，左大欄被迫變寬而破壞對稱 */
+}
+
+/* 左邊大圖：   核心修正！利用這個區塊鎖定整組網格的完美高度 */
+.home-grid__left-col {
+    display: flex;       /* 在左大欄內部啟動彈性盒，方便控制內部的圖片 */
+    aspect-ratio: 1 / 1; /*    關鍵指令：強制左邊大欄為 1:1 的完美正方形！如此一來右大欄也會被拉伸到一模一樣的高度 */
+}
+
+/* 右大欄：控制右上與右下的排列方向 */
+.home-grid__right-col {
+    display: flex;       /* 在右大欄內部再度啟動彈性盒，用來控制內部的右上格子與右下格子 */
+    flex-direction: column; /*    關鍵：把排列方向改為「由上往下」，讓右上與右下變成上下堆疊 */
+    gap: 20px;              /* 設定右上格子與右下格子中間的「水平橫向隙縫」為 20 像素 */
+}
+
+/* 右上圖、右下圖區域各佔一半 */
+.home-grid__right-top, 
+.home-grid__right-bottom {
+    flex: 1;             /* 分配係數設為 1，讓「右上格子」與「右下盒子群」完美平分右大欄的高度 */
+    min-height: 0;       /* 修正 Flexbox 的一個小 Bug，避免右下群組的內容過長時，右上格子被迫變高而破壞對稱 */
+}
+
+/* 右下兩張圖 */
+.home-grid__right-bottom {
+    display: flex;       /* 在右下區塊第三次啟動彈性盒，讓裡面的兩個小盒子再度恢復左右並排 */
+    gap: 20px;           /* 設定左下小圖與右下小圖中間的「垂直隙縫」為 20 像素 */
+}
+
+/* 右下兩張圖片各佔一半 */
+.home-grid__bottom-box {
+    flex: 1;             /* 分配係數設為 1，兩張小圖在右下角平分剩餘的寬度 */
+    min-width: 0;       /* 修正 Flexbox 的一個小 Bug，避免右下小圖的內容過長時，另一張小圖被迫變寬而破壞對稱 */
+}
+
+/*    🔥 圖片設定：控制所有網格內小格子的圖片 */
+.home-grid__left-col img,
+.home-grid__right-top img,
+.home-grid__bottom-box img {
+    display: block;      /* 將所有小格子的圖片改為區塊元素，方便控制寬高並去除多餘空隙 */
+    width: 100%;         /* 強制圖片的寬度百分之百填滿它所在的格子，絕對不會往外爆開 */
+    height: 100%;        /* 強制圖片的高度百分之百填滿它所在的格子，配合上面的 flex 達成完美對稱 */
+    object-fit: cover;   /*    全電商最強指令：圖片會維持原本比例填滿格子，多餘部分自動裁切，圖片絕對不扁掉 */
+}
+
+/* ==========================================================================
+   4. 5張商品圖並排區塊（修正大小寫與定位）
+   ========================================================================== */
+
+/* 商品圖外層容器（   核心修正：精準控制與上方分隔線的對齊距離） */
+.home-products {
+    display: flex;       /* 啟動 Flexbox 彈性盒模型，讓商品圖左右並排 */
+    gap: 20px;           /* 設定商品圖之間的間距為 20 像素 */
+    width: 100%;         /* 寬度與父層同寬，確保格子不會超出網頁範圍 */
+    margin: 30px auto 0 auto;    /*    修正：上方精準推開 30px 空隙，其餘方向自動置中 */
+    
+    /*    核心增加：直接加這兩行 */
+    padding-bottom: 40px; /*    在商品內容與下邊框之間，留出 40px 的舒適呼吸空間 */
+    border-bottom: 1px solid #dddddd; /*    直接在容器最底部畫一條 1px 粗、實線（solid）、淺灰色的線 */
+}
+
+/* 內層 5 個獨立的商品卡片 */
+.home-products__item {
+  /* 核心精髓：5 個平分，扣掉 gap 間距後，每個寬度大約是 20% 左右 */
+    flex: 1;             /* 彈性分配係數設為 1，讓每個商品圖平分剩餘的寬度 */
+    background-color: #f8f9fa; /* 設定商品圖的背景顏色為淡灰色，方便觀察格子範圍 */
+    border-radius: 4px; /* 設定商品圖的圓角半徑為 4 像素，讓格子邊角看起來更柔和 */
+    padding: 10px;       /* 在商品圖內部留出 10 像素的內距，避免圖片貼在格子邊緣 */
+    box-sizing: border-box; /* 設定盒模型為 border-box，讓 padding 不會影響格子寬度 */
+}
+
+/* 商品卡片裡面的圖片 */
+.home-products__item img {
+    width: 100%;         /* 寬度撐滿整個商品卡片 */
+    height: auto;        /* 高度依比例自動縮放，防止圖片變形 */
+    display: block;      /* 去除圖片下方自帶的微小空白 */
+    margin-bottom: 10px; /*    在圖片和下方的文字之間留點空隙 */
+}
+
+/* 商品標題樣式 */
+.home-products__title {
+  text-align: center; /*    核心指令：這行就能讓文字完美水平置中 */
+  font-size: 14px;  /* 設定文字大小 */
+  color: #333;  /* 深灰色字體 */
+  margin-top: 12px;  /* 與上方圖片的距離 */
+}
+
+/*    關鍵：控制商品價格文字 */
+.home-products__price {
+  text-align: center;  /*    核心指令：這行讓價格也完美水平置中 */
+  font-size: 16px;  /* 讓價格字體大一點 */
+  font-weight: bold;   /* 價格加粗 */
+  color: #e4393c;   /* 電商常用的亮紅色價格 */
+  margin-top: 5px;  /* 與上方名稱的距離 */
+}
+
+/* ==========================================================================
+   5. 🔥 下方大圖促銷
+   ========================================================================== */
+.home-promotion {
+    display: block;      /* 強制將這個區塊轉為區塊元素，確保它能單獨佔據一整行 */
+    width: 100%;         /* 讓這個廣告框框的寬度完美填滿外層限制的 1200px 大框架 */
+    height: auto;        /* 高度隨著內部內容自動調整 */
+    margin-top: 40px;    /* 拉開與上方商品區下邊框的距離 */
+    margin-bottom: 30px; /* 底部留白 */
+}
+
+/* 促銷圖片本身控制 */
+.home-promotion img {
+    width: 100%;         /* 強制圖片寬度百分之百撐滿外層（完美鎖死在 1200px 內），絕對不會往外爆開 */
+    height: auto;        /* 讓圖片高度依比例自動縮放，絕對不會被壓扁或拉長 */
+    display: block;      /* 消除圖片下方預設會有的 3~4 像素神祕小空隙 */
+}
+
+/* ==========================================================================
+   下排所有選項與按鈕整體靠攏置中
+   ========================================================================== */
+
+/* 1. 將原本分散在兩端的下排區塊改為「水平置中」 */
+.site-header__bottom-row {
+    display: flex ;
+    justify-content: center ; /*    關鍵覆蓋：把空間兩端對齊改為「正中央靠攏」 */
+    gap: 80px;                          /*    核心填補：用固定間距來控制「選單」與「右側功能區」之間的適當距離 */
+}
+
+/* 2. 取消選單區塊的彈性擴展，防止它把右邊按鈕推太遠 */
+.site-header__nav {
+    flex: none ;              /*    關鍵修正：取消原本佔滿賸餘空間的設定，讓內容物恢復自身寬度 */
+}
+
+/* 購物車專屬：開啟相對定位空間，作為紅色氣泡的飄移母體 */
+.site-header__cart-trigger {
+    position: relative;        
+}
+
+/* 關鍵修正：將原本的紅色圓圈改為絕對定位，使其精準黏在購物車按鈕的右上方 */
+.site-header__cart-count {
+    position: absolute ; /* 強制脫離文件流改為絕對定位 */
+    top: -12px;                    /* 往上飄移，浮空在文字與圖示的右上角 */
+    right: -10px;                  /* 往右擺動推開，做出高奢網頁的層次感 */
+}
+
+
+/* 1. 重新微調功能總容器的 gap，維持緊湊精緻度 */
+.site-header__actions {
+    display: flex ;
+    align-items: center ;
+    gap: 25px ;       /* 搜尋欄與後面圖示群組的呼吸間距 */
+}
+
+/* 2.    核心外觀：LOVFEE 質感的淺灰色內嵌式搜尋框 */
+.site-header__search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e2e2e2;  /* 淡淡的灰色外框線 */
+    padding: 6px 12px;          /* 搜尋框內留白 */
+    border-radius: 4px;         /* 輕微圓角修飾 */
+    background-color: #fafafa;  /* 有質感的微灰色基底色 */
+}
+
+/* 3. 搜尋輸入框本體：隱藏原生難看外框 */
+.site-header__search-input {
+    border: none ;    /* 拔除原生醜陋粗框 */
+    background: none ;/* 去除背景色，透明承接父層灰色 */
+    outline: none ;   /*    關鍵：拔除點擊時瀏覽器預設產生的藍色突兀外框 */
+    font-size: 13px;            /* 輸入框中文字的大小 */
+    color: #333333;
+    width: 200px;               /* 鎖定搜尋輸入框的長度，對齊 LOVFEE */
+    margin-left: 8px;           /* 與左側放大鏡圖示拉開距離 */
+}
+
+/* 4. 圖示群組的彈性橫排排列 */
+.site-header__icons-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;                  /* 會員、愛心、購物車之間的固定完美間距 */
+}
+
+/* 讓超連結容器具備定位能力，做為紅色數字氣泡的母體 */
+.site-header__icon-link {
+    position: relative;
+    display: flex;
+    text-decoration: none;
+}
+
+/* 5. 網頁三大通用 SVG 圖示樣式主體微調 */
+.site-header__icon {
+    width: 22px ;     /* 放大到電商最標準的 22 像素精緻比例 */
+    height: 22px ;
+    fill: #444444 ;    /* 填充顏色為高級中性深灰線條 */
+    transition: fill 0.2s;
+}
+
+/* 當滑鼠指到圖示時，觸發優雅變色 */
+.site-header__icon-link:hover .site-header__icon {
+    fill: #ffb566 ;   /* 懸停時變為代表設計感的粉橘色 */
+}
+
+/* 6. 購物車紅色圓圈數字（改為絕對定位，精準依附在購物車籃子的「右上角」） */
+.site-header__cart-count {
+    position: absolute ; /* 開啟絕對定位，脫離原文字流 */
+    top: -6px ;          /*    精準往上飄移，浮空在籃子右上角 */
+    right: -8px ;        /*    精準往右偏移，完全對齊主流電商 UX */
+    background-color: #ffb566 ; /* 紅圈氣泡底色 */
+    color: white ;
+    font-size: 10px ;    /* 超微小氣泡數字 */
+    width: 15px ;        /* 縮小圓圈寬度，比例更精緻 */
+    height: 15px ;       /* 縮小圓圈高度 */
+    border-radius: 50% ; /* 強制剪裁為完美圓形 */
+    display: flex ;
+    justify-content: center ;
+    align-items: center ;
+    font-weight: bold ;
+}
+
+/* ==========================================================================
+   行李箱與背包下拉選單控制（直接貼在檔案最底部即可）
+   ========================================================================== */
+
+/* 開啟相對定位，作為子選單落下來時的定位基地 */
+.menu-item-has-dropdown {
+    position: relative;
+}
+
+/* 下拉選單基礎外觀（預設完全隱形不佔空間） */
+.my-dropdown-menu {
+    position: absolute;        /* 脫離原本橫排限制，改用絕對定位自由飄浮 */
+    top: 100%;                 /* 精準對齊在母標題的正下方 */
+    left: 0;                   /* 靠左對齊母標題的邊緣 */
+    background-color: #ffffff; /* 下拉清單的純白底色 */
+    list-style: none ; /* 強制拔除子選單預設的醜醜小黑點 */
+    margin: 0 ;      /* 清除外距 */
+    padding: 10px 0 ;/* 下拉盒子的上下內部留白 */
+    min-width: 140px;          /* 鎖定下拉盒子最低寬度，防止字數太多擠破字 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* 網頁高級感必備的柔和陰影 */
+    z-index: 999 ;   /* 確保階層最頂，絕對不會被下方的首頁大 Banner 遮擋 */
+    
+    /* 核心公式：平時完全隱形 */
+    opacity: 0;                
+    visibility: hidden;        
+    transition: all 0.2s ease; /* 0.2 秒的滑順浮現過渡動畫 */
+    transform: translateY(10px); /* 預設稍微下沉 10px，做出浮空升起的動態感 */
+}
+
+/* 子選單內部的超連結字體細節 */
+.my-dropdown-menu li a {
+    display: block ; /* 轉為區塊元素，加大滑鼠可以點擊的有效範圍 */
+    padding: 8px 20px ; /* 單個選項的內留白 */
+    font-size: 13px ;/* 讓子選項的字級比主選單略小一號，突顯階層 */
+    color: #555555 ; /* 優雅的中度灰色文字 */
+    text-align: left ;/* 文字一律靠左對齊 */
+    text-decoration: none ; /* 拔除預設底線 */
+    font-weight: normal ; /* 恢復正常字體粗細，不與母標題搶視覺 */
+}
+
+/* 當滑鼠懸停在子選項上時，淡淡的背景與字體變色回饋 */
+.my-dropdown-menu li a:hover {
+    background-color: #f7f7f7 ; /* 懸停時淡淡的品牌粉橘色底色 */
+    color: #111e38 ;            /* 文字同步變色 */
+}
+
+/* 👑 整個下拉選單最核心的黃金開關指令 */
+/* 當滑鼠移到母項目 (hover) 時，連帶命令肚子裡的子選單顯現 */
+.menu-item-has-dropdown:hover .my-dropdown-menu {
+    opacity: 1 ;                /* 透明度變為完全顯示 */
+    visibility: visible ;       /* 狀態改為可見 */
+    transform: translateY(0) ;  /* 位移歸零，達成選單微微向上升起的優雅浮現效果 */
