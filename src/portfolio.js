@@ -31,7 +31,8 @@ export function projectCategoryLabel(id) {
     return t(projectCategories[id], englishCategories[id])
 }
 
-const weatherDemoUrl = import.meta.env.VITE_WEATHER_DEMO_URL // 本機開發可連到原版專案，未設定時使用靜態範例。
+const weatherDemoUrl = import.meta.env.VITE_WEATHER_DEMO_URL // 本機可連即時版，公開版使用原版介面與範例資料。
+const publicWeatherDemoUrl = 'https://vincent0922-wen.github.io/taiwan-weather-cards/'
 
 export const projects = [
     {
@@ -51,14 +52,14 @@ export const projects = [
         en: {
             title: 'Taiwan Weather Cards',
             description: 'Integrates the Central Weather Administration API for real-time forecasts and search across all 22 cities and counties in Taiwan.',
-            demoNote: weatherDemoUrl ? '' : 'Static layout demo',
+            demoNote: weatherDemoUrl ? '' : 'Interactive demo · Sample forecasts',
             tags: ['Vue.js', 'API Integration', 'Weather API'],
             points: ['Forecasts for 22 cities and counties with regional filters', 'Landmark photos for each location', 'Clickable cards with detailed forecasts'],
         },
         id: 'weather', type: 'frontend', category: 'api', title: '台灣天氣小卡',
-        image: './assets/weather.png', demoUrl: weatherDemoUrl || './demos/weather/index.html',
+        image: './assets/weather.png', demoUrl: weatherDemoUrl || publicWeatherDemoUrl,
         githubUrl: 'https://github.com/vincent0922-wen/taiwan-weather-cards', isFeatured: true,
-        demoNote: weatherDemoUrl ? '' : '靜態切版範例',
+        demoNote: weatherDemoUrl ? '' : '互動示範・範例預報',
         description: '串接中央氣象署 API，提供全台 22 縣市即時天氣預報與搜尋。',
         tags: ['Vue.js', 'API 串接', '氣象局 API'], points: ['22 縣市預報與地區篩選', '以地標照片區分縣市', '點選卡片查看詳細預報'],
     },
