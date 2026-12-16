@@ -7,8 +7,7 @@ const carouselItems = [
     // Kelly Sikkema (Unsplash): https://unsplash.com/photos/Cg60_WXjvC4
     { route: 'featured', label: '精選作品', english: 'Featured Projects', image: 'carousel/skills-wireframe.jpg', focus: '53% center', summary: '探索品牌電商首頁、台灣天氣小卡與 Figma 作品集原型。', action: '查看精選作品', en: { label: 'Featured Work', summary: 'Explore a fashion storefront, Taiwan Weather Cards, and a Figma portfolio prototype.', action: 'View featured projects' } },
     { route: 'about', label: '個人故事', english: 'About & Experience', image: 'carousel/about-study.jpg', summary: '從復興美工走向品牌電商、介面設計與前端開發。', action: '查看個人故事', en: { label: 'About Me', summary: 'From fine arts at Fu-Hsin to e-commerce, UI design, and front-end development.', action: 'Read my story' } },
-    // Jakub Żerdzicki (Unsplash): https://unsplash.com/photos/F7cwacDb7go
-    { route: 'interests', label: '生活亮點', english: 'Personal Touch', image: 'carousel/interests-camera.jpg', summary: '從手繪、羽球、日本設計與電影中汲取靈感。', action: '查看生活亮點', en: { label: 'Lifestyle', summary: 'I draw inspiration from fine arts, badminton, design in Japan, and cinema.', action: 'View lifestyle highlights' } },
+    { route: 'interests', label: '生活亮點', english: 'Personal Touch', image: 'carousel/lifestyle-kyoto-sketchbook.jpg', summary: '從手繪、羽球、日本設計與電影中汲取靈感。', action: '查看生活亮點', en: { label: 'Lifestyle', summary: 'I draw inspiration from fine arts, badminton, design in Japan, and cinema.', action: 'View lifestyle highlights' } },
     // 2H Media (Unsplash): https://unsplash.com/photos/mY8BLO7hMGk
     { route: 'contact', label: '聯絡我', english: 'Let’s Connect', image: 'carousel/contact-envelope.jpg', summary: '歡迎面試邀約、專案合作與前端技術交流。', action: '查看聯絡方式', en: { label: 'Contact', summary: 'Get in touch for interviews, project collaborations, or front-end discussions.', action: 'View contact information' } },
 ]
