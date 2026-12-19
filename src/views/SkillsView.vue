@@ -1,7 +1,13 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { projects } from '../portfolio'
 import { localize, t } from '../locale'
+
+const skillStages = {
+    strength: { label: '核心強項', enLabel: 'Core Strength' },
+    proficient: { label: '熟練應用', enLabel: 'Proficient' },
+    project: { label: '專案實戰', enLabel: 'Project Experience' },
+}
 
 const skillGroups = [
     {
@@ -24,6 +30,10 @@ const skillGroups = [
             ['易於維護的樣式', '統一元件命名與樣式結構，讓共用版型更容易調整。'],
         ],
         tags: [{ label: 'HTML5', tone: 'clay' }, { label: 'CSS3', tone: 'sky' }, { label: 'Flexbox / Grid' }, { label: 'RWD', tone: 'sand' }, { label: 'CSS 動畫', enLabel: 'CSS Animation', tone: 'rose' }],
+        metrics: [
+            { id: 'responsive', label: '響應式切版與佈局', enLabel: 'Responsive Layout & CSS', stage: 'strength', value: 88 },
+            { id: 'motion', label: '動態微互動與轉場', enLabel: 'Micro-interactions & Transitions', stage: 'proficient', value: 82 },
+        ],
         projectId: 'elle-fashion',
     },
     {
@@ -46,6 +56,10 @@ const skillGroups = [
             ['API 串接與版本控制', '用 Fetch 取得非同步資料，處理載入和錯誤狀態，並使用 Git 與 GitHub 追蹤修改。'],
         ],
         tags: [{ label: 'JavaScript (ES6+)', tone: 'sand' }, { label: 'Vue 3', tone: 'sage' }, { label: 'Fetch / API' }, { label: 'DOM' }, { label: 'Git / GitHub' }],
+        metrics: [
+            { id: 'components', label: 'Vue 3 元件化開發', enLabel: 'Vue 3 Component Development', stage: 'project', value: 80 },
+            { id: 'data', label: 'API 串接與資料狀態管理', enLabel: 'API Integration & State Management', stage: 'proficient', value: 78 },
+        ],
         projectId: 'weather',
     },
     {
@@ -68,6 +82,10 @@ const skillGroups = [
             ['使用者動線規劃', '從導覽、閱讀順序到主要按鈕的位置，安排清楚的使用流程。'],
         ],
         tags: [{ label: 'Figma', tone: 'clay' }, { label: 'Wireframe' }, { label: 'Prototype' }, { label: 'Design System' }, { label: 'UI Component' }, { label: 'UX Flow' }],
+        metrics: [
+            { id: 'visual', label: '介面視覺與設計系統', enLabel: 'Visual UI & Design Systems', stage: 'strength', value: 90 },
+            { id: 'prototype', label: '互動原型與使用者流程', enLabel: 'Interactive Prototypes & User Flows', stage: 'proficient', value: 85 },
+        ],
         projectId: 'figma-portfolio',
     },
 ]
@@ -80,9 +98,39 @@ const tools = [
 const groups = computed(() => skillGroups.map(localize))
 const activeIndex = ref(0)
 const tablist = ref(null)
+const metricSections = ref([])
+const visibleMetricGroup = ref(null)
 const toolsPaused = ref(false)
 const toolsMotionLabel = computed(() => toolsPaused.value ? t('繼續播放工具列', 'Resume tool strip') : t('暫停工具列', 'Pause tool strip'))
 const projectNames = computed(() => Object.fromEntries(projects.map(project => [project.id, localize(project).title])))
+
+watchEffect((onCleanup) => {
+    const groupId = skillGroups[activeIndex.value].id
+    const section = metricSections.value.find(element => element.dataset.skillGroup === groupId)
+    visibleMetricGroup.value = null
+    if (!section) return
+
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        visibleMetricGroup.value = groupId
+        return
+    }
+
+    let frame
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return
+
+        observer.disconnect()
+        frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => { visibleMetricGroup.value = groupId }) // 先繪製空軌道，再展開目前分頁的進度。
+        })
+    }, { threshold: 0.15 })
+
+    observer.observe(section)
+    onCleanup(() => {
+        observer.disconnect()
+        cancelAnimationFrame(frame)
+    })
+}, { flush: 'post' })
 
 function selectTabWithKeyboard(event) {
     const last = skillGroups.length - 1
@@ -163,6 +211,30 @@ function selectTabWithKeyboard(event) {
                         <ul class="tags skills-tags" :aria-label="t('相關技能', 'Related skills')" role="list">
                             <li v-for="tag in group.tags" :key="tag.label" :data-tone="tag.tone">{{ t(tag.label, tag.enLabel ?? tag.label) }}</li>
                         </ul>
+
+                        <section
+                            ref="metricSections" class="skill-metrics" :class="{ 'is-visible': visibleMetricGroup === group.id }"
+                            :data-skill-group="group.id" :aria-labelledby="'skill-metrics-title-' + group.id"
+                        >
+                            <h3 :id="'skill-metrics-title-' + group.id" class="skill-metrics-title">{{ t('核心能力掌握', 'CORE COMPETENCIES') }}</h3>
+                            <div class="skill-metrics-grid">
+                                <div v-for="metric in group.metrics" :key="metric.id" class="skill-metric">
+                                    <div class="skill-metric-label">
+                                        <strong :id="'skill-metric-' + metric.id">{{ t(metric.label, metric.enLabel) }}</strong>
+                                        <span class="skill-metric-stage" aria-hidden="true">
+                                            {{ t(skillStages[metric.stage].label, skillStages[metric.stage].enLabel) }} <strong>{{ metric.value }}%</strong>
+                                        </span>
+                                    </div>
+                                    <div
+                                        class="skill-bar-track" role="progressbar" :aria-labelledby="'skill-metric-' + metric.id"
+                                        aria-valuemin="0" aria-valuemax="100" :aria-valuenow="metric.value"
+                                        :aria-valuetext="`${t(skillStages[metric.stage].label, skillStages[metric.stage].enLabel)} ${metric.value}%`"
+                                    >
+                                        <span class="skill-bar-fill" :style="{ '--skill-bar-value': metric.value + '%' }"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
                     </article>
 
                     <div class="skills-example">
@@ -196,3 +268,84 @@ function selectTabWithKeyboard(event) {
         </div>
     </div>
 </template>
+
+<style scoped>
+.skill-metrics {
+    margin-top: 24px;
+}
+
+.skill-metrics-title {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .04em;
+}
+
+.skill-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 桌面版兩項能力並排。 */
+    gap: 14px 24px;
+}
+
+.skill-metric-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 7px;
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+.skill-metric-stage {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: .77rem;
+    white-space: nowrap;
+}
+
+.skill-metric-stage strong {
+    margin-inline-start: .25em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(156, 107, 59, 0.15);
+}
+
+.skill-bar-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #9C6B3B;
+    transition: width 0.6s ease-out, filter 0.2s ease-out;
+}
+
+.skill-metrics.is-visible .skill-bar-fill {
+    width: var(--skill-bar-value);
+}
+
+@media (hover: hover) {
+    .skill-metric:hover .skill-bar-fill {
+        filter: brightness(1.12);
+    }
+}
+
+@media (width < 768px) {
+    .skill-metrics-grid {
+        grid-template-columns: minmax(0, 1fr); /* 小螢幕垂直排列，保留雙語文字空間。 */
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-bar-fill {
+        width: var(--skill-bar-value);
+        transition: none;
+    }
+}
+</style>
